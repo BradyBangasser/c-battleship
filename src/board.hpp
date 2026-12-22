@@ -1,6 +1,8 @@
 #ifndef OBS_BOARD_HPP
 #define OBS_BOARD_HPP
 
+#include <cstdio>
+#include <cstring>
 #include <memory>
 #include <string>
 #include <tuple>
@@ -34,13 +36,24 @@ private:
 
 public:
   std::string to_string() {
-    std::array<std::array<char, X>, Y> render_matrix = {'*'};
+    char render_matrix[(X + 1) * Y] = {0};
+    std::memset(render_matrix, '*', (X + 1) * Y);
+
+    for (size_t i = 1; i <= Y; i++) {
+      render_matrix[i * Y] = '\n';
+    }
+
+    render_matrix[(X + 1) * Y - 1] = 0x0;
 
     for (const _placed_asset &pa : assets) {
       shape_view_t shape = pa.second->shape();
+
+      for (size_t i = 0; i < shape.h * shape.w; i++) {
+        render_matrix[(i / shape.w) + i % shape.w] = 'x';
+      }
     }
 
-    return "";
+    return std::string(render_matrix);
   }
 };
 

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 
 project(c_battleship
-    LANGUAGES C CXX Fortran
+    LANGUAGES C CXX
 )
 
 # Generate compile_commands.json
